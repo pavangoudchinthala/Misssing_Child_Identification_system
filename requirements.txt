@@ -1,8 +1,10 @@
+
 streamlit
-tensorflow-cpu
-tf-keras
-deepface
-opencv-python-headless
-numpy<2.0.0
+tensorflow-cpu==2.15.1
+tf-keras==2.15.1
+deepface==0.0.93
+opencv-python-headless==4.10.0.84
+opencv-python==4.10.0.84
+numpy==1.26.4
 pillow
 pandas
