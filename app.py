@@ -632,7 +632,7 @@ elif "View Database Records" in selected_module:
         elif admin_password != "":
             st.error("❌ Invalid Password. Modification and deletion features remain locked.")
         else:
-            st.info("🔒 Public user mode active (Read-Only). Enter password (`admin123`) above to unlock administrative controls.")
+            st.info("🔒 Public user mode active (Read-Only). Enter password to unlock administrative controls.")
 
 # ==========================================
 # 8. MODULE 4: CHILD WELFARE & SHELTER LOCATOR
