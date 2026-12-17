@@ -513,10 +513,14 @@ elif "View Database Records" in selected_module:
                             card_col1, card_col2 = st.columns([1, 1.4])
                             
                             with card_col1:
-                                if os.path.exists(row['image_path']):
-                                    st.image(row['image_path'], use_column_width=True)
-                                else:
+                                try:
+                                    with Image.open(row['image_path']) as photo:
+                                        preview = photo.convert("RGB")
+                                        preview.load()
+                                    st.image(preview, use_container_width=True)
+                                except (OSError, TypeError, ValueError):
                                     st.markdown("📷 *Photo Unavailable*")
+                                    st.caption("The original photo is missing or unreadable.")
                                     
                             with card_col2:
                                 st.markdown(f"### 👶 {row['child_name']}")
@@ -561,7 +565,13 @@ elif "View Database Records" in selected_module:
             placeholder="Password required to make changes"
         )
         
-        if admin_password == "admin123":
+        configured_password = os.environ.get("MISSING_CHILD_ADMIN_PASSWORD")
+        if not configured_password:
+            try:
+                configured_password = st.secrets.get("MISSING_CHILD_ADMIN_PASSWORD")
+            except Exception:
+                configured_password = None
+        if configured_password and admin_password == configured_password:
             st.success("🔓 Admin Authenticated. Modification tools unlocked.")
             
             tab1, tab2, tab3 = st.tabs([
